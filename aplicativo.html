@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplicativo | PET-Saúde Clima UFMA Pinheiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Paleta da Baixada: água esverdeada, palha dos campos, ocre do babaçu */
+:root{--ink:#17464f;--bg1:#e6edcf;--bg2:#f7f4e2;--card:#fffbea;--soft:#bcd6c9;--mid:#2b8a98;--ocre:#c58b1f;--red:#c4532c;--text:#23413f;--nav:#fffbeae6;--paper:#fffbea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e3efe0;--bg1:#0b2a30;--bg2:#103840;--card:#164551;--soft:#25606a;--mid:#6cc3c9;--ocre:#e0ad45;--red:#ee8a63;--text:#e1ece4;--nav:#0b2a30e6}}
+:root[data-theme="dark"]{--ink:#e3efe0;--bg1:#0b2a30;--bg2:#103840;--card:#164551;--soft:#25606a;--mid:#6cc3c9;--ocre:#e0ad45;--red:#ee8a63;--text:#e1ece4;--nav:#0b2a30e6}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%,var(--bg1));background-color:var(--bg1)}
+h1,h2,h3,h4{font-family:'Barlow Condensed',Impact,sans-serif;color:var(--ink);text-transform:uppercase;line-height:1.05;margin:0}
+img{max-width:100%;height:auto;display:block}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:54px 0;position:relative}
+.sk{border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:var(--card);box-shadow:5px 5px 0 var(--soft)}
+.ribbon{display:inline-block;background:var(--soft);color:var(--ink);font:800 1.5rem 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:10px 38px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);filter:drop-shadow(3px 3px 0 var(--ink))}
+.kicker{font:700 .8rem Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+/* sublinhado em onda, como as águas dos campos */
+.under{display:block;width:min(300px,70%);height:14px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7q10-9 20 0t20 0' fill='none' stroke='%232b8a98' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/40px 14px}
+.lead{font-size:1.05rem;max-width:680px;margin:14px 0 0}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:12px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.15rem 'Barlow Condensed';text-transform:uppercase;color:var(--ink);line-height:1;text-decoration:none}
+.logo img{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.logo small{display:block;font:600 .7rem Nunito;text-transform:none;opacity:.75}
+nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-weight:800;font-size:.88rem}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+nav a:hover{color:var(--mid)}
+nav a[aria-current]{background:var(--soft);padding:4px 12px;border-radius:30px;border:2px solid var(--ink)}
+.btn{display:inline-block;font:700 .9rem Nunito;padding:9px 16px;border:3px solid var(--ink);border-radius:14px 4px 14px 4px;background:var(--soft);box-shadow:3px 3px 0 var(--ink);transition:.15s;color:var(--ink);text-decoration:none}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed;box-shadow:3px 3px 0 var(--soft);border-style:dashed}
+.btn[aria-disabled="true"]:hover{transform:none}
+/* hero */
+.hero{padding:48px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:5fr 6fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800}
+.hero h1 span{display:block;font-weight:700;font-size:.55em;text-transform:none;font-family:Nunito;letter-spacing:-.01em;margin-top:8px}
+.hero p{margin:18px 0 22px;font-size:1.08rem;max-width:520px}
+.tag{display:inline-block;font:700 .8rem Nunito;padding:5px 14px;border:2px dashed var(--ink);border-radius:30px;margin-bottom:16px;background:var(--bg2)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.arte{padding:10px;background:var(--paper);transform:rotate(1deg)}
+.arte img{width:100%;border-radius:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.arte{transform:none}}
+/* território */
+.band{background:var(--soft);clip-path:polygon(0 3%,100% 0,100% 97%,0 100%);padding:84px 0}
+@media(max-width:860px){/* blocos do app (copie e preencha) */
+.panel{padding:24px;position:relative}
+.panel .ico{font-size:1.8rem;display:inline-block;background:var(--soft);border:3px solid var(--ink);border-radius:50%;width:56px;height:56px;line-height:50px;text-align:center;margin-bottom:10px}
+.panel h3{font-size:1.5rem;margin-bottom:10px}
+.panel p{font-size:.95rem;margin:0}
+.soon{margin-top:14px;padding-top:12px;border-top:2px dashed var(--ink);font-weight:800;font-size:.85rem;color:var(--ocre)}
+.soon::before{content:"🚧 "}
+.vazio{border-style:dashed}
+/* explore */
+.explora{align-items:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:30px}
+.go{display:block;text-decoration:none;color:var(--text);padding:12px;transition:.15s}
+.go:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--soft)}
+.go img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}
+.go.fogo img{object-position:center}
+.go.frame{display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.go.frame img{width:min(240px,70%);aspect-ratio:1;object-fit:contain;border:0}
+.go h3{font-size:1.5rem;margin:12px 4px 4px}
+.go.frame h3{margin-top:0}
+.go p{margin:0 4px 6px;font-size:.92rem}
+/* onda antes do rodapé */
+.onda{display:block;width:100%;height:46px;color:var(--card);margin-bottom:-1px}
+footer{padding:30px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:.8rem;border-top:3px solid var(--ink);background:var(--card)}
+footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+footer img{width:84px;height:84px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+footer p{margin:0;max-width:640px}
+
+/* ---- celular ---- */
+header .wrap{flex-wrap:nowrap}
+nav{overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:10px 4px}
+nav a[aria-current]{padding:8px 12px}
+.espaco{min-height:260px;border-style:dashed;padding:24px}
+.hero .arte{order:0}
+.ilha{display:block;margin:0 auto;max-width:860px;width:100%;filter:drop-shadow(5px 6px 0 rgba(23,70,79,.35))}
+@media(max-width:860px){
+  section{padding:38px 0}
+  .hero{padding:28px 0 54px}
+  .hero .wrap{gap:24px}
+  .hero .arte{order:2}
+  .band{padding:60px 0}
+  .espaco{min-height:200px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 14px}
+  .logo{font-size:1rem}
+  .logo img{width:40px;height:40px}
+  .logo div{display:none}
+  .sk{box-shadow:4px 4px 0 var(--soft)}
+  .explora{grid-template-columns:1fr;gap:18px}
+  footer img{width:68px;height:68px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Voltar ao início"><img src="img/logo-pet-clima-pinheiro.webp" alt="PET-Saúde Clima UFMA Pinheiro" width="46" height="46"></a>
+  <nav aria-label="Seções">
+    <a href="index.html">Inundações</a><a href="queimadas.html">🔥 Queimadas</a><a href="aplicativo.html" aria-current="page">📱 Aplicativo</a>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Aplicativo</h1>
+      <span class="under"></span>
+    </div>
+    <div class="sk arte"><img src="img/baixada-bufalo-pescador.webp" width="1100" height="600" alt="Búfalo nos campos alagados e pescador lançando a tarrafa"></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <img class="ilha" src="img/baixada-ilha.webp" width="1000" height="545" alt="Vista aérea da Baixada Maranhense" loading="lazy">
+</div></section>
+
+<section id="conteudo"><div class="wrap">
+  <!-- ESPAÇO PARA O CONTEÚDO DO APP: coloque aqui textos, passos, capturas de tela e links.
+       Para repetir, copie o bloco abaixo (div.sk.espaco). -->
+  <div class="sk espaco"></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="explora">
+    <a class="sk go" href="queimadas.html" aria-label="Queimadas em Pinheiro">
+      <img src="img/queimada-babacu.webp" width="1200" height="670" alt="Moradores combatendo fogo ao lado de uma placa pedindo para preservar o babaçu" loading="lazy">
+    </a>
+    <a class="sk go frame" href="queimadas.html#prevencao" aria-label="Prevenção de queimadas">
+      <img src="img/moldura-fogo.webp" width="700" height="685" alt="Moldura em chamas com o formato do Maranhão" loading="lazy">
+    </a>
+  </div>
+</div></section>
+
+<svg class="onda" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V24q50-26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V46z" fill="currentColor"/></svg>
+<footer><div class="wrap">
+  <img src="img/logo-pet-clima-pinheiro.webp" alt="PET-Saúde Clima UFMA Pinheiro 2026-2028" width="84" height="84" loading="lazy">
+</div></footer>
+</body>
+</html>
